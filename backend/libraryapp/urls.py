@@ -5,4 +5,8 @@ urlpatterns = [
     path('admin-login/',views.admin_login),
     path('addCategory/',views.addCategory),
     path('fetchCategories/',views.fetchCategories),
+    path('updateCategory/<int:EditId>/',views.updateCategory),
+    path('deleteCategory/<int:EditId>/',views.deleteCategory),
+    path('addAuthor/',views.addAuthor),
+    path('fetchAuthors/',views.fetchAuthors)
 ]

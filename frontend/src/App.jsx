@@ -6,6 +6,8 @@ import AdminLogin from './pages/AdminLogin'
 import AdminDashboard from './pages/AdminDashboard'
 import AddCategory from './pages/AddCategory'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import ManageCategories from './pages/ManageCategories'
+import AddAuthor from './pages/AddAuthor'
 
 
 function App() {
@@ -20,6 +22,8 @@ function App() {
           <Route path="/admin-login" element={<AdminLogin />} />
           <Route path="/admin-dashboard" element={<AdminDashboard />} />
           <Route path="/add-category" element={<AddCategory />} />
+          <Route path="/manage-category" element={<ManageCategories />} />
+          <Route path="/add-author" element={<AddAuthor />} />
         </Routes>
       </BrowserRouter>
     </>

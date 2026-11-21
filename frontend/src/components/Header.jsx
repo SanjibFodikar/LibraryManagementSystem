@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Link, useLocation,useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 function Header() {
     const userName = localStorage.getItem('adminUser')
@@ -67,11 +67,36 @@ function Header() {
                                     </button>
                                     <ul className="dropdown-menu dropdown-menu-end">
                                         <li><Link className="dropdown-item" to="/add-category"><i className='fa-solid fa-plus me-1'></i>Add Category</Link></li>
-                                        <li><Link className="dropdown-item" to="/categories/manage"><i className='fa-solid fa-edit me-1'></i>Manage Category</Link></li>
+                                        <li><Link className="dropdown-item" to="/manage-category"><i className='fa-solid fa-edit me-1'></i>Manage Category</Link></li>
                                     </ul>
                                 </li>
 
-                                 <li className="nav-item dropdown">
+                                <li className="nav-item dropdown">
+                                    <button
+                                        className="nav-link dropdown-toggle btn btn-link"
+                                        data-bs-toggle="dropdown"
+                                    >
+                                        <i className="fa-solid fa-user-pen me-1"></i> Authors
+                                    </button>
+
+                                    <ul className="dropdown-menu dropdown-menu-end">
+                                        <li>
+                                            <Link className="dropdown-item" to="/add-author">
+                                                <i className="fa-solid fa-plus me-1"></i>
+                                                Add Author
+                                            </Link>
+                                        </li>
+
+                                        <li>
+                                            <Link className="dropdown-item" to="/manage-author">
+                                                <i className="fa-solid fa-users-gear me-1"></i>
+                                                Manage Authors
+                                            </Link>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                                <li className="nav-item dropdown">
                                     <button className='nav-link dropdown-toggle btn btn-link' data-bs-toggle="dropdown">
                                         <i className='fa-solid fa-layer-group'></i> Books
                                     </button>
@@ -80,6 +105,16 @@ function Header() {
                                         <li><Link className="dropdown-item" to="/books/manage"><i className='fa-solid fa-edit me-1'></i>Manage Book</Link></li>
                                         <li><Link className="dropdown-item" to="/books/issued"><i className='fa-solid fa-arrow-right-arrow-left me-1'></i>Issued Book</Link></li>
                                     </ul>
+                                </li>
+
+
+
+                                <li className="nav-item ms-1">
+                                    <Link className={`nav-link ${isActive('/admin-profile')}`} to="/admin-profile"><i className='fa-solid fa-users me-1'></i>Students</Link>
+                                </li>
+
+                                <li className="nav-item ms-1">
+                                    <Link className={`nav-link ${isActive('/changePassword')}`} to="/changePassword"><i className='fa-solid fa-key me-1'></i>Change Password</Link>
                                 </li>
 
                                 <li className="nav-item">

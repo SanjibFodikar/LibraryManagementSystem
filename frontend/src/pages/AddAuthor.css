@@ -1,0 +1,87 @@
+.author-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    align-items: stretch;
+    gap: 22px;
+}
+
+.author-page .author-card,
+.author-page .author-list-card {
+    min-width: 0;
+}
+
+.author-page .author-card .category-icon-soft {
+    background: #eaf5ee;
+    color: #43835b;
+}
+
+.author-table-wrap {
+    max-height: 390px;
+    overflow: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 0.75rem;
+    background: #fff;
+    -webkit-overflow-scrolling: touch;
+}
+
+.author-table {
+    width: 100%;
+    min-width: 390px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.author-table th,
+.author-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #dee2e6;
+    color: #495057;
+    font-size: 0.84rem;
+    vertical-align: middle;
+}
+
+.author-table thead th {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    background: #f8f9fa;
+    color: #495057;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.author-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.author-table tbody th {
+    color: #263244;
+    font-weight: 650;
+}
+
+.author-table-index {
+    width: 48px;
+    color: #6c757d !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.author-loading {
+    display: flex;
+    min-height: 170px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.author-empty {
+    min-height: 210px;
+}
+
+@media (max-width: 900px) {
+    .author-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

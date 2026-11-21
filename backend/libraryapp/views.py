@@ -36,6 +36,57 @@ def addCategory(request):
 
 @api_view(['GET'])
 def fetchCategories(request):       
-    categories = Category.objects.all()
+    categories = Category.objects.all().order_by('-id')
     serializer = CategorySerializer(categories, many=True)
     return Response(serializer.data, status=status.HTTP_200_OK) 
+
+from rest_framework import status as http_status
+@api_view(['PUT'])
+def updateCategory(request, EditId):
+    name = request.data.get('name')
+    status = request.data.get('status')
+    
+    try:
+        category = Category.objects.get(id=EditId)
+        category.name = name
+        category.is_active = status
+        category.save()
+        return Response({
+            'message': 'Category updated successfully',
+            'data': {
+                'name': category.name,
+                'status': category.is_active
+            }
+        }, status=http_status.HTTP_200_OK)
+
+    except Category.DoesNotExist:
+        return Response({
+            'message': 'Category not found'
+        }, status=http_status.HTTP_404_NOT_FOUND)
+
+@api_view(['DELETE'])
+def deleteCategory(request,EditId):
+    try:
+            category = Category.objects.get(id=EditId)
+            category.delete()
+            return Response({
+                'message': 'Category deleted successfully'
+            }, status=http_status.HTTP_200_OK)
+    
+    except Category.DoesNotExist:
+            return Response({
+                'message': 'Category not found'
+            }, status=http_status.HTTP_404_NOT_FOUND)
+
+@api_view(['POST'])
+def addAuthor(request):
+    name = request.data.get('name')
+    author = Author.objects.create(name=name)
+    serializer = AuthorSerializer(author)
+    return Response({'message': 'Author added successfully', 'author': serializer.data}, status=201)
+
+@api_view(['GET'])
+def fetchAuthors(request):
+    authors = Author.objects.all().order_by('-id')
+    serializer = AuthorSerializer(authors, many=True)
+    return Response(serializer.data)
