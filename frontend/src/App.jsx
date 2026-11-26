@@ -8,6 +8,9 @@ import AddCategory from './pages/AddCategory'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import ManageCategories from './pages/ManageCategories'
 import AddAuthor from './pages/AddAuthor'
+import ManageAuthor from './pages/ManageAuthor'
+import AddBook from './pages/AddBook'
+import ManageBook from './pages/ManageBook'
 
 
 function App() {
@@ -24,6 +27,9 @@ function App() {
           <Route path="/add-category" element={<AddCategory />} />
           <Route path="/manage-category" element={<ManageCategories />} />
           <Route path="/add-author" element={<AddAuthor />} />
+          <Route path="/manage-author" element={<ManageAuthor />} />
+          <Route path="/addbook" element={<AddBook />} />
+          <Route path="/manage-book" element={<ManageBook />} />
         </Routes>
       </BrowserRouter>
     </>

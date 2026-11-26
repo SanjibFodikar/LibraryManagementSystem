@@ -1,3 +1,7 @@
+/* ================================
+   AUTHOR PAGE LAYOUT
+================================ */
+
 .author-layout {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
@@ -8,63 +12,136 @@
 .author-page .author-card,
 .author-page .author-list-card {
     min-width: 0;
+    background: #ffffff;
+    border: 1px solid #e5ebe7;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(31, 55, 42, 0.06);
+    overflow: hidden;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
 }
 
-.author-page .author-card .category-icon-soft {
-    background: #eaf5ee;
-    color: #43835b;
+.author-page .author-card:hover,
+.author-page .author-list-card:hover {
+    box-shadow: 0 7px 22px rgba(31, 55, 42, 0.09);
 }
+
+/* ================================
+   AUTHOR CARD ICON
+================================ */
+
+.author-page .author-card .category-icon-soft {
+    background: #e8f5ec;
+    color: #388653;
+}
+
+/* ================================
+   TABLE WRAPPER
+================================ */
 
 .author-table-wrap {
     max-height: 390px;
     overflow: auto;
-    border: 1px solid #dee2e6;
-    border-radius: 0.75rem;
-    background: #fff;
+    border: 1px solid #e5ebe7;
+    border-radius: 12px;
+    background: #ffffff;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #c5d5ca #f5f8f6;
 }
+
+/* Custom Scrollbar */
+
+.author-table-wrap::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+.author-table-wrap::-webkit-scrollbar-track {
+    background: #f5f8f6;
+    border-radius: 10px;
+}
+
+.author-table-wrap::-webkit-scrollbar-thumb {
+    background: #c5d5ca;
+    border-radius: 10px;
+}
+
+.author-table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #91ad99;
+}
+
+/* ================================
+   AUTHOR TABLE
+================================ */
 
 .author-table {
     width: 100%;
     min-width: 390px;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     text-align: left;
 }
 
+/* Table Cells */
+
 .author-table th,
 .author-table td {
-    padding: 0.75rem;
-    border-bottom: 1px solid #dee2e6;
-    color: #495057;
-    font-size: 0.84rem;
+    padding: 13px 15px;
+    border-bottom: 1px solid #edf1ee;
+    color: #475569;
+    font-size: 0.86rem;
     vertical-align: middle;
 }
 
+/* Table Header */
+
 .author-table thead th {
     position: sticky;
-    z-index: 1;
+    z-index: 2;
     top: 0;
-    background: #f8f9fa;
-    color: #495057;
-    font-size: 0.75rem;
+    background: #f0f7f2;
+    color: #355b43;
+    font-size: 0.76rem;
     font-weight: 700;
     white-space: nowrap;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+/* Table Body */
+
+.author-table tbody tr {
+    background: #ffffff;
+    transition: background 0.2s ease;
 }
 
 .author-table tbody tr:hover {
-    background: #f8f9fa;
+    background: #f3f9f5;
 }
 
+.author-table tbody tr:last-child td,
+.author-table tbody tr:last-child th {
+    border-bottom: none;
+}
+
+/* Author Name */
+
 .author-table tbody th {
-    color: #263244;
+    color: #263b30;
     font-weight: 650;
 }
 
+/* Index Column */
+
 .author-table-index {
     width: 48px;
-    color: #6c757d !important;
+    color: #84918a !important;
     font-variant-numeric: tabular-nums;
 }
+
+/* ================================
+   LOADING STATE
+================================ */
 
 .author-loading {
     display: flex;
@@ -72,16 +149,50 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    color: #6c757d;
+    color: #718078;
     font-size: 0.9rem;
 }
 
+/* ================================
+   EMPTY STATE
+================================ */
+
 .author-empty {
     min-height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #84918a;
 }
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
 
 @media (max-width: 900px) {
     .author-layout {
         grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .author-layout {
+        gap: 15px;
+    }
+
+    .author-page .author-card,
+    .author-page .author-list-card {
+        border-radius: 12px;
+    }
+
+    .author-table th,
+    .author-table td {
+        padding: 11px 12px;
+        font-size: 0.81rem;
+    }
+
+    .author-table-wrap {
+        max-height: 350px;
     }
 }

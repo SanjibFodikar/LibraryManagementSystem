@@ -1,0 +1,180 @@
+.author-management-page {
+    min-height: 100vh;
+    padding-bottom: 32px;
+    background:
+        radial-gradient(circle at 92% 5%, rgba(72, 126, 92, 0.10), transparent 28%),
+        #f4f7f5;
+    color: #25352d;
+}
+.author-management-page * {
+    box-sizing: border-box;
+}
+
+.author-management-page .category-main-title span {
+    color: #3f7d55;
+}
+
+.author-management-page .category-total-icon,
+.author-management-page .category-header-icon,
+.author-management-page .category-empty-illustration {
+    background: #e8f3ec;
+    color: #3f7d55;
+}
+
+.author-management-page .category-form-header {
+    background: linear-gradient(125deg, #37684a, #598268);
+}
+
+.author-management-page .category-list-header {
+    background: linear-gradient(125deg, #26352d, #3d5145);
+}
+
+.author-management-page .category-panel {
+    border-color: #dde6e0;
+    box-shadow: 0 10px 32px rgba(38, 74, 52, 0.065);
+}
+
+.author-management-page .category-panel:hover {
+    box-shadow: 0 14px 38px rgba(38, 74, 52, 0.10);
+}
+
+.author-management-page .category-input:focus {
+    border-color: #598268;
+    box-shadow: 0 0 0 4px rgba(63, 125, 85, 0.11);
+}
+
+.author-management-page .category-update-btn {
+    background: linear-gradient(120deg, #427755, #5b9270);
+    box-shadow: 0 5px 13px rgba(63, 125, 85, 0.19);
+}
+
+.author-management-page .category-update-btn:hover:not(:disabled) {
+    background: linear-gradient(120deg, #356244, #4d8061);
+    box-shadow: 0 7px 17px rgba(63, 125, 85, 0.25);
+}
+
+.author-management-page .category-folder-icon {
+    background: #edf5ef;
+    color: #4c8060;
+}
+
+.author-management-page .category-index {
+    background: #edf5ef;
+    color: #4b7b5e;
+}
+
+.author-management-page .category-table-wrapper {
+    max-height: 520px;
+    overflow: auto;
+    border-color: #dfe7e2;
+    scrollbar-width: thin;
+    scrollbar-color: #b3c6ba #f4f7f5;
+}
+
+.author-management-page .category-table {
+    min-width: 720px;
+}
+
+.author-management-page .category-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f1f6f3;
+    color: #5e7165;
+    border-bottom-color: #dee7e1;
+}
+
+.author-management-page .category-table tbody tr:hover td {
+    background: #f6faf7;
+}
+
+.author-management-page .category-table tbody td {
+    border-bottom-color: #edf1ee;
+}
+
+.author-management-page .category-name {
+    color: #26382d;
+}
+
+.author-management-page .category-id,
+.author-management-page .category-date {
+    color: #7a8980;
+}
+
+.author-management-page .category-action-btn {
+    width: 36px;
+    height: 36px;
+}
+
+.author-management-page .category-action-btn.btn-outline-primary {
+    border-color: #91ad9a;
+    color: #477d5a;
+}
+
+.author-management-page .category-action-btn.btn-outline-primary:hover {
+    border-color: #477d5a;
+    background: #477d5a;
+    color: #ffffff;
+}
+
+.author-management-page .category-list-empty,
+.author-management-page .category-form-empty {
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.author-management-page .category-form-empty .category-empty-illustration,
+.author-management-page .category-list-empty .category-empty-illustration {
+    margin-bottom: 16px;
+}
+
+.author-management-page .category-panel-footer {
+    background: #fafcfb;
+    border-top-color: #edf1ee;
+}
+
+.author-management-page .category-total-box {
+    border-color: #dde6e0;
+}
+
+@media (max-width: 767.98px) {
+    .author-management-page {
+        padding-bottom: 16px;
+    }
+
+    .author-management-page .container {
+        margin-top: 0 !important;
+        padding-top: 24px !important;
+        padding-bottom: 24px !important;
+    }
+
+    .author-management-page .category-table {
+        min-width: 680px;
+    }
+
+    .author-management-page .category-table-wrapper {
+        max-height: 440px;
+    }
+
+    .author-management-page .category-total-box {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 420px) {
+    .author-management-page .category-table {
+        min-width: 620px;
+    }
+
+    .author-management-page .category-panel .card-header {
+        align-items: flex-start;
+    }
+
+    .author-management-page .category-total-badge {
+        margin-left: 56px;
+    }
+}

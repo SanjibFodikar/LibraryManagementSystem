@@ -57,6 +57,7 @@ const AddAuthor = () => {
     }
 
     return (
+        <>
         <main className="category-page author-page">
             <ToastContainer
                 position="top-right"
@@ -204,6 +205,7 @@ const AddAuthor = () => {
                 </footer>
             </div>
         </main>
+        </>
     )
 }
 

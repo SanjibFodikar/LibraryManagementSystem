@@ -3,7 +3,6 @@ import axios from 'axios';
 import { toast, ToastContainer } from 'react-toastify';
 import { useNavigate } from 'react-router-dom'
 import './ManageCategories.css'
-
 const ManageCategories = () => {
 
     const userName = localStorage.getItem('adminUser')
@@ -91,7 +90,7 @@ const ManageCategories = () => {
     }
 
     return (
-
+        <>
         <main className="library-category-page">
 
             <ToastContainer
@@ -647,6 +646,7 @@ const ManageCategories = () => {
 
         </main>
 
+        </>
     )
 }
 

@@ -1,0 +1,225 @@
+
+/* Main Form Card */
+.addbook-form {
+    width: 100%;
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 38px 42px;
+    background: linear-gradient(145deg, #ffffff 0%, #f4f3ff 55%, #eef5ff 100%);
+    border: 1px solid rgba(124, 58, 237, 0.16);
+    border-radius: 18px;
+    box-shadow:
+        0 12px 35px rgba(79, 70, 229, 0.10),
+        0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* Form Header */
+.addbook-form-header {
+    margin-bottom: 32px;
+    padding: 22px 24px;
+    border-radius: 13px;
+    background: linear-gradient(110deg, #4338ca, #7c3aed, #2563eb);
+    box-shadow: 0 7px 18px rgba(99, 102, 241, 0.22);
+}
+
+.addbook-form-header h2 {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.addbook-form-header h2 i {
+    color: #fde68a;
+    margin-right: 10px;
+}
+
+.addbook-form-header p {
+    color: #e0e7ff;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Two Column Layout */
+.addbook-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 30px;
+    row-gap: 5px;
+}
+
+/* Form Groups */
+.addbook-form .form-group {
+    margin-bottom: 23px;
+}
+
+.addbook-form .form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #312e81;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.addbook-form .form-group label span {
+    color: #ef4444;
+}
+
+/* Input and Select */
+.addbook-form input:not([type="file"]),
+.addbook-form select {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #d9d6fe;
+    border-radius: 9px;
+    color: #312e81;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.addbook-form input::placeholder {
+    color: #9ca3c9;
+}
+
+.addbook-form input:focus,
+.addbook-form select:focus {
+    background: #ffffff;
+    border-color: #7c3aed;
+    box-shadow:
+        0 0 0 3px rgba(124, 58, 237, 0.13),
+        0 5px 15px rgba(124, 58, 237, 0.08);
+}
+
+/* Upload Section */
+.upload-group {
+    margin-top: 5px;
+}
+
+.upload-box {
+    padding: 28px;
+    border: 2px dashed #a78bfa;
+    border-radius: 13px;
+    background: linear-gradient(120deg, #f5f3ff, #eff6ff);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.upload-box:hover {
+    border-color: #6366f1;
+    background: linear-gradient(120deg, #ede9fe, #dbeafe);
+    transform: translateY(-2px);
+}
+
+.upload-box > i {
+    display: block;
+    color: #7c3aed;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.upload-box p {
+    color: #3730a3;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.upload-box span {
+    color: #8185a7;
+    font-size: 12px;
+}
+
+.upload-box input[type="file"] {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #4f46e5;
+}
+
+/* Selected File */
+.selected-file {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    color: #059669;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* Action Buttons */
+.addbook-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid #ddd6fe;
+}
+
+.addbook-actions button {
+    height: 47px;
+    padding: 0 27px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Reset Button */
+.reset-btn {
+    background: linear-gradient(135deg, #ffffff, #eef2ff);
+    border: 1px solid #c7d2fe;
+    color: #4f46e5;
+}
+
+.reset-btn:hover {
+    background: linear-gradient(135deg, #e0e7ff, #ddd6fe);
+    transform: translateY(-2px);
+}
+
+/* Submit Button */
+.addbook-actions .submit-btn {
+    background: linear-gradient(120deg, #4338ca, #7c3aed, #2563eb);
+    background-size: 200% auto;
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.28);
+}
+
+.addbook-actions .submit-btn:hover {
+    background-position: right center;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    transform: translateY(-3px);
+}
+
+.addbook-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .addbook-form {
+        padding: 22px 18px;
+    }
+
+    .addbook-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .addbook-actions {
+        flex-direction: column-reverse;
+    }
+
+    .addbook-actions button {
+        width: 100%;
+    }
+}

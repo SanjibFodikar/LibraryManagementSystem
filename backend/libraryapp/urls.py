@@ -8,5 +8,9 @@ urlpatterns = [
     path('updateCategory/<int:EditId>/',views.updateCategory),
     path('deleteCategory/<int:EditId>/',views.deleteCategory),
     path('addAuthor/',views.addAuthor),
-    path('fetchAuthors/',views.fetchAuthors)
+    path('fetchAuthors/',views.fetchAuthors),
+    path('updateAuthor/<int:EditId>/',views.updateAuthor),
+    path('deleteAuthor/<int:EditId>/',views.deleteAuthor),
+    path('addBook/',views.addBook),
+    path('fetchBooks/',views.fetchBooks)
 ]

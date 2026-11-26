@@ -90,3 +90,58 @@ def fetchAuthors(request):
     authors = Author.objects.all().order_by('-id')
     serializer = AuthorSerializer(authors, many=True)
     return Response(serializer.data)
+
+@api_view(['PUT'])
+def updateAuthor(request, EditId):
+    name = request.data.get('name', '').strip()
+    if not name:
+        return Response({'error': 'Author name is required'}, status=status.HTTP_400_BAD_REQUEST)
+
+    try:
+        author = Author.objects.get(id=EditId)
+        author.name = name
+        author.save()
+        return Response({
+            'message': 'Author updated successfully',
+            'author': AuthorSerializer(author).data
+        }, status=status.HTTP_200_OK)
+    except Author.DoesNotExist:
+        return Response({'error': 'Author not found'}, status=status.HTTP_404_NOT_FOUND)
+
+@api_view(['DELETE'])
+def deleteAuthor(request, EditId):
+    try:
+        author = Author.objects.get(id=EditId)
+        author.delete()
+        return Response({
+            'message': 'Author deleted successfully'
+        }, status=status.HTTP_200_OK)
+    except Author.DoesNotExist:
+        return Response({'error': 'Author not found'}, status=status.HTTP_404_NOT_FOUND)
+
+@api_view(['POST'])
+def addBook(request):
+    isbn=request.data.get('isbn')
+
+    if Book.objects.filter(isbn=isbn).exists():
+        return Response({
+            'message': f'The ISBN number {isbn} already exists.'
+        },status=400)
+
+    serializer=BookSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+
+        return Response({
+            'message':'Book Added Successfully'
+        },status=201)
+    return Response({
+        'message':'Something Went Wrong Please Try Again Later.',
+        'error':serializer.error_messages
+    },status=400)
+
+@api_view(['GET'])
+def fetchBooks(request):
+    books = Book.objects.all().order_by('-id')
+    serializer = BookSerializer(books, many=True)
+    return Response(serializer.data)

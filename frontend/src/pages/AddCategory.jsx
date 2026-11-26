@@ -55,6 +55,7 @@ const AddCategory = () => {
     }
 
     return (
+        <>
         <main className="category-page">
             <ToastContainer position="top-right" style={{ top: '76px', zIndex: 1100 }} autoClose={3000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover />
             <div className="category-shell">
@@ -180,6 +181,7 @@ const AddCategory = () => {
                 <footer className="category-welcome">Signed in as <strong>{userName}</strong></footer>
             </div>
         </main>
+        </>
     )
 }
 

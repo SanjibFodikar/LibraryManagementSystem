@@ -101,8 +101,8 @@ function Header() {
                                         <i className='fa-solid fa-layer-group'></i> Books
                                     </button>
                                     <ul className="dropdown-menu dropdown-menu-end">
-                                        <li><Link className="dropdown-item" to="/add-book"><i className='fa-solid fa-plus me-1'></i>Add Book</Link></li>
-                                        <li><Link className="dropdown-item" to="/books/manage"><i className='fa-solid fa-edit me-1'></i>Manage Book</Link></li>
+                                        <li><Link className="dropdown-item" to="/addbook"><i className='fa-solid fa-plus me-1'></i>Add Book</Link></li>
+                                        <li><Link className="dropdown-item" to="/manage-book"><i className='fa-solid fa-edit me-1'></i>Manage Book</Link></li>
                                         <li><Link className="dropdown-item" to="/books/issued"><i className='fa-solid fa-arrow-right-arrow-left me-1'></i>Issued Book</Link></li>
                                     </ul>
                                 </li>
