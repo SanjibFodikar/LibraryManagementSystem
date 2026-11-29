@@ -114,7 +114,7 @@ function Header() {
                                 </li>
 
                                 <li className="nav-item ms-1">
-                                    <Link className={`nav-link ${isActive('/changePassword')}`} to="/changePassword"><i className='fa-solid fa-key me-1'></i>Change Password</Link>
+                                    <Link className={`nav-link ${isActive('/change-password')}`} to="/change-password"><i className='fa-solid fa-key me-1'></i>Change Password</Link>
                                 </li>
 
                                 <li className="nav-item">

@@ -22,8 +22,9 @@ const ManageBook = () => {
     });
 
     const [editCover, setEditCover] = useState(null);
-    const [categories,setCategories]=useState([])
-    const [authors,setAuthors]=useState([])
+    const [imagePreview, setImagePreview] = useState(null)
+    const [categories, setCategories] = useState([])
+    const [authors, setAuthors] = useState([])
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -52,30 +53,22 @@ const ManageBook = () => {
     }
 
     const fetchCategories = async () => {
-        setLoading(true)
         try {
             const response = await axios.get('http://localhost:8000/api/fetchCategories/');
             setCategories(response.data);
-            console.log(response.data)
         }
         catch (error) {
             console.error('Error fetching categories:', error);
         }
-        finally {
-            setLoading(false)
-        }
     }
 
     const fetchAuthors = async () => {
-        setLoading(true)
         try {
             const response = await axios.get(`http://localhost:8000/api/fetchAuthors/`)
             setAuthors(response.data)
         } catch (error) {
             console.error('Error fetching authors:', error)
             toast.error(error.response?.data?.error || 'Unable to load authors.')
-        } finally {
-            setLoading(false)
         }
     }
 
@@ -84,29 +77,38 @@ const ManageBook = () => {
 
         setEditBook({
             title: book.title,
-            category: book.category_name,
-            author: book.author_name,
+            category: String(book.category),
+            author: String(book.author),
             isbn: book.isbn,
             price: book.price,
             quantity: book.quantity
         });
-
+        setImagePreview(`http://127.0.0.1:8000/${book.cover_image}`)
         setEditCover(null);
     };
 
     const calcelEdit = () => {
-        setEditId(null)
-        setEditName("")
-        setStatus("1")
+        setEditId(null);
+        setEditBook({
+            title: '',
+            category: '',
+            author: '',
+            isbn: '',
+            price: '',
+            quantity: ''
+        });
+
+        setEditCover(null);
     }
 
     const handleDelete = async (id) => {
         if (window.confirm("Are you sure to delete category")) {
             try {
-                const response = await axios.delete(`http://localhost:8000/api/deleteCategory/${id}/`);
+                const response = await axios.delete(`http://localhost:8000/api/deleteBook/${id}/`);
                 if (response.status === 200) {
                     toast.success(response.data.message);
                     fetchBooks();
+                
                 } else {
                     toast.error(response.data.message);
                 }
@@ -121,15 +123,28 @@ const ManageBook = () => {
     const handleUpdate = async (e) => {
         e.preventDefault();
         setSaving(true);
+
+        const formData = new FormData()
+
+        formData.append("title", editBook.title)
+        formData.append("category", editBook.category)
+        formData.append("author", editBook.author)
+        formData.append("isbn", editBook.isbn)
+        formData.append("price", editBook.price)
+        formData.append("quantity", editBook.quantity)
+
+        if (editCover) {
+            formData.append("cover_image", editCover)
+        }
+
+
         try {
-            const response = await axios.put(`http://localhost:8000/api/updateCategory/${EditId}/`, {
-                name: Editname,
-                status: status
-            });
+            const response = await axios.put(`http://localhost:8000/api/updateBook/${EditId}/`, formData);
             if (response.status === 200) {
                 toast.success(response.data.message);
                 calcelEdit()
                 fetchBooks();
+                fetchAuthors()
             } else {
                 toast.error(response.data.message);
             }
@@ -245,24 +260,40 @@ const ManageBook = () => {
                                 <div className="card-body p-4">
 
 
-                                    {EditId ? (
 
+                                    {EditId ? (
                                         <form onSubmit={handleUpdate} encType="multipart/form-data">
 
+                                            {/* Header */}
+                                            <div className="bg-primary bg-gradient text-white rounded-4 p-3 mb-4 shadow">
+                                                <div className="d-flex align-items-center gap-3">
+                                                    <div className="bg-white bg-opacity-25 rounded-3 p-3">
+                                                        <i className="fa-solid fa-book-open fs-3"></i>
+                                                    </div>
+                                                    <div>
+                                                        <h5 className="fw-bold mb-1">Edit Book Details</h5>
+                                                        <small className="text-white-50">
+                                                            Update your library information
+                                                        </small>
+                                                    </div>
+                                                    <span className="badge bg-warning text-dark ms-auto">
+                                                        EDIT MODE
+                                                    </span>
+                                                </div>
+                                            </div>
+
                                             {/* Book Title */}
-                                            <div className="mb-4">
+                                            <div className="mb-3">
                                                 <label className="form-label fw-bold">
                                                     <i className="fa-solid fa-book text-primary me-2"></i>
                                                     Book Title
                                                 </label>
-
                                                 <input
                                                     type="text"
-                                                    className="form-control form-control-lg category-input"
+                                                    className="form-control form-control-lg rounded-3 shadow-sm"
                                                     value={editBook.title}
                                                     onChange={(e) => setEditBook({
-                                                        ...editBook,
-                                                        title: e.target.value
+                                                        ...editBook, title: e.target.value
                                                     })}
                                                     placeholder="Enter book title"
                                                     required
@@ -270,109 +301,107 @@ const ManageBook = () => {
                                             </div>
 
                                             {/* Category */}
-                                            <div className="mb-4">
+                                            <div className="mb-3">
                                                 <label className="form-label fw-bold">
                                                     <i className="fa-solid fa-layer-group text-primary me-2"></i>
                                                     Category
                                                 </label>
-
-                                                <input
-                                                    type="text"
-                                                    className="form-control form-control-lg category-input"
+                                                <select
+                                                    className="form-select form-select-lg rounded-3 shadow-sm"
                                                     value={editBook.category}
                                                     onChange={(e) => setEditBook({
-                                                        ...editBook,
-                                                        category: e.target.value
+                                                        ...editBook, category: e.target.value
                                                     })}
-                                                    placeholder="Enter category"
                                                     required
-                                                />
+                                                >
+                                                    <option value="">Select Category</option>
+                                                    {categories.map((category) => (
+                                                        <option key={category.id} value={category.id}>
+                                                            {category.name}
+                                                        </option>
+                                                    ))}
+                                                </select>
                                             </div>
 
                                             {/* Author */}
-                                            <div className="mb-4">
+                                            <div className="mb-3">
                                                 <label className="form-label fw-bold">
                                                     <i className="fa-solid fa-user-pen text-primary me-2"></i>
                                                     Author
                                                 </label>
-
-                                                <input
-                                                    type="text"
-                                                    className="form-control form-control-lg category-input"
+                                                <select
+                                                    className="form-select form-select-lg rounded-3 shadow-sm"
                                                     value={editBook.author}
                                                     onChange={(e) => setEditBook({
-                                                        ...editBook,
-                                                        author: e.target.value
+                                                        ...editBook, author: e.target.value
                                                     })}
-                                                    placeholder="Enter author name"
                                                     required
-                                                />
+                                                >
+                                                    <option value="">Select Author</option>
+                                                    {authors.map((author) => (
+                                                        <option key={author.id} value={author.id}>
+                                                            {author.name}
+                                                        </option>
+                                                    ))}
+                                                </select>
                                             </div>
 
                                             {/* ISBN */}
-                                            <div className="mb-4">
+                                            <div className="mb-3">
                                                 <label className="form-label fw-bold">
                                                     <i className="fa-solid fa-barcode text-primary me-2"></i>
-                                                    ISBN
+                                                    ISBN Number
                                                 </label>
-
                                                 <input
                                                     type="text"
-                                                    className="form-control form-control-lg category-input"
+                                                    className="form-control form-control-lg rounded-3 shadow-sm"
                                                     value={editBook.isbn}
                                                     onChange={(e) => setEditBook({
-                                                        ...editBook,
-                                                        isbn: e.target.value
+                                                        ...editBook, isbn: e.target.value
                                                     })}
-                                                    placeholder="Enter ISBN"
+                                                    placeholder="Enter ISBN number"
                                                     required
                                                 />
                                             </div>
 
                                             {/* Price and Quantity */}
-                                            <div className="row">
-
-                                                <div className="col-md-6 mb-4">
+                                            <div className="row g-3 mb-3">
+                                                <div className="col-6">
                                                     <label className="form-label fw-bold">
-                                                        <i className="fa-solid fa-indian-rupee-sign text-primary me-2"></i>
+                                                        <i className="fa-solid fa-indian-rupee-sign text-success me-1"></i>
                                                         Price
                                                     </label>
-
                                                     <input
                                                         type="number"
-                                                        className="form-control form-control-lg category-input"
+                                                        className="form-control form-control-lg rounded-3 shadow-sm"
                                                         value={editBook.price}
                                                         onChange={(e) => setEditBook({
-                                                            ...editBook,
-                                                            price: e.target.value
+                                                            ...editBook, price: e.target.value
                                                         })}
-                                                        placeholder="Enter price"
+                                                        placeholder="Price"
                                                         min="0"
                                                         step="0.01"
                                                         required
                                                     />
                                                 </div>
 
-                                                <div className="col-md-6 mb-4">
+                                                <div className="col-6">
                                                     <label className="form-label fw-bold">
-                                                        <i className="fa-solid fa-boxes-stacked text-primary me-2"></i>
+                                                        <i className="fa-solid fa-boxes-stacked text-success me-1"></i>
                                                         Quantity
                                                     </label>
-
                                                     <input
                                                         type="number"
-                                                        className="form-control form-control-lg category-input"
+                                                        className="form-control form-control-lg rounded-3 shadow-sm"
                                                         value={editBook.quantity}
                                                         onChange={(e) => setEditBook({
-                                                            ...editBook,
-                                                            quantity: e.target.value
+                                                            ...editBook, quantity: e.target.value
                                                         })}
-                                                        placeholder="Enter quantity"
+                                                        placeholder="Quantity"
                                                         min="0"
                                                         required
                                                     />
                                                 </div>
-
                                             </div>
 
                                             {/* Cover Image */}
@@ -382,16 +411,33 @@ const ManageBook = () => {
                                                     Change Book Cover
                                                 </label>
 
-                                                <input
-                                                    type="file"
-                                                    className="form-control form-control-lg category-input"
-                                                    accept="image/*"
-                                                    onChange={(e) => setEditCover(e.target.files[0] || null)}
-                                                />
+                                                <div className="border border-2 border-primary border-opacity-25 rounded-4 bg-light p-3">
+                                                    {imagePreview && (
+                                                        <div className="text-center mb-3">
+                                                            <img src={imagePreview} alt="image-preview" style={{ height: '70px', width: '70px' }} />
+                                                        </div>
+                                                    )}
 
-                                                <small className="form-text">
-                                                    Select a new image only if you want to change the existing cover.
-                                                </small>
+                                                    <input
+                                                        type="file"
+                                                        className="form-control form-control-lg rounded-3"
+                                                        accept="image/*"
+                                                        onChange={(e) => {
+                                                            const file = e.target.files[0];
+                                                            if (file) {
+                                                                setEditCover(file);
+                                                                setImagePreview(URL.createObjectURL(file));
+                                                            }
+                                                        }}
+                                                    />
+
+                                                    {editCover && (
+                                                        <div className="alert alert-success mt-3 mb-0 py-2">
+                                                            <i className="fa-solid fa-circle-check me-2"></i>
+                                                            {editCover.name}
+                                                        </div>
+                                                    )}
+                                                </div>
                                             </div>
 
                                             {/* Buttons */}
@@ -399,7 +445,7 @@ const ManageBook = () => {
 
                                                 <button
                                                     type="submit"
-                                                    className="btn btn-primary btn-lg category-update-btn"
+                                                    className="btn btn-primary btn-lg rounded-3 shadow"
                                                     disabled={saving}
                                                 >
                                                     {saving ? (
@@ -418,7 +464,7 @@ const ManageBook = () => {
 
                                                 <button
                                                     type="button"
-                                                    className="btn btn-outline-secondary btn-lg category-cancel-btn"
+                                                    className="btn btn-outline-danger btn-lg rounded-3"
                                                     onClick={calcelEdit}
                                                 >
                                                     <i className="fa-solid fa-xmark me-2"></i>
@@ -428,30 +474,30 @@ const ManageBook = () => {
                                             </div>
 
                                         </form>
+                                    )
+                                        : (
 
-                                    ) : (
+                                            <div className="category-form-empty text-center">
 
-                                        <div className="category-form-empty text-center">
+                                                <div className="category-empty-illustration">
+                                                    <i className="fa-solid fa-book-open"></i>
+                                                </div>
 
-                                            <div className="category-empty-illustration">
-                                                <i className="fa-solid fa-book-open"></i>
+                                                <h5>No Book Selected</h5>
+
+                                                <p>
+                                                    Select a book from the listing
+                                                    to view or update its information.
+                                                </p>
+
+                                                <span className="badge rounded-pill bg-primary-subtle text-primary px-3 py-2">
+                                                    <i className="fa-solid fa-arrow-right me-2"></i>
+                                                    Select Edit to Continue
+                                                </span>
+
                                             </div>
 
-                                            <h5>No Book Selected</h5>
-
-                                            <p>
-                                                Select a book from the listing
-                                                to view or update its information.
-                                            </p>
-
-                                            <span className="badge rounded-pill bg-primary-subtle text-primary px-3 py-2">
-                                                <i className="fa-solid fa-arrow-right me-2"></i>
-                                                Select Edit to Continue
-                                            </span>
-
-                                        </div>
-
-                                    )}
+                                        )}
 
                                 </div>
 
@@ -638,7 +684,7 @@ const ManageBook = () => {
                                                                         <button
                                                                             type="button"
                                                                             className="btn btn-sm btn-outline-danger category-action-btn"
-                                                                            onClick={() => handleDelete(category.id)}
+                                                                            onClick={() => handleDelete(book.id)}
                                                                             title="Delete Book"
                                                                         >
                                                                             <i className="fa-solid fa-trash-can"></i>

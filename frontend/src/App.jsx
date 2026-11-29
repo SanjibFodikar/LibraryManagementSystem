@@ -11,6 +11,8 @@ import AddAuthor from './pages/AddAuthor'
 import ManageAuthor from './pages/ManageAuthor'
 import AddBook from './pages/AddBook'
 import ManageBook from './pages/ManageBook'
+import AdminChangePassword from './pages/AdminChangePassword'
+import UserSignup from './pages/UserSignup'
 
 
 function App() {
@@ -30,6 +32,8 @@ function App() {
           <Route path="/manage-author" element={<ManageAuthor />} />
           <Route path="/addbook" element={<AddBook />} />
           <Route path="/manage-book" element={<ManageBook />} />
+          <Route path="/change-password" element={<AdminChangePassword/>} />
+          <Route path="/user-signup" element={<UserSignup/>} />
         </Routes>
       </BrowserRouter>
     </>

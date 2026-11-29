@@ -63,7 +63,7 @@ const AdminLogin = () => {
                                         <label htmlFor="password" className="form-label">Password</label>
                                         <div className="input-group">
                                             <span className="input-group-text"><i className="fa-solid fa-lock"></i></span>
-                                            <input type={isPassword ? "password" : "text"} value={password} onChange={(e) => setPassword(e.target.value)} className="form-control" id="password" placeholder="Enter password" minLength="6" maxLength="10" required />
+                                            <input type={isPassword ? "password" : "text"} value={password} onChange={(e) => setPassword(e.target.value)} className="form-control" id="password" placeholder="Enter password" minLength="6" required />
                                             <div className="input-group-text"><i className={`fa-solid ${isPassword ? "fa-eye" : "fa-eye-slash"}`} onClick={() => setIsPassword(!isPassword)}></i></div>
                                         </div>
                                     </div>

@@ -7,20 +7,38 @@ from .models import *
 from .serializers import *
 from rest_framework import status
 
+
 @api_view(['POST'])
 def admin_login(request):
     username = request.data.get('username')
     password = request.data.get('password')
+
     try:
-        user=authenticate(request, username=username, password=password)
+        user = authenticate(request, username=username, password=password)
+
         if user is not None:
             if user.is_staff:
                 login(request, user)
-                return Response({'message': 'Admin login successful', 'username': user.username},status=200)
+
+                return Response({
+                    'message': 'Admin login successful',
+                    'username': user.username
+                }, status=200)
+
             else:
-                return Response({'error': 'You are not authorized to access this page'}, status=403)
+                return Response({
+                    'error': 'You are not authorized to access this page'
+                }, status=403)
+
+        return Response({
+            'error': 'Invalid username or password'
+        }, status=400)
+
     except Exception as e:
-        return Response({'error': str(e)}, status=500)
+        return Response({
+            'error': str(e)
+        }, status=500)
+
 
 @api_view(['POST'])
 def addCategory(request):
@@ -145,3 +163,103 @@ def fetchBooks(request):
     books = Book.objects.all().order_by('-id')
     serializer = BookSerializer(books, many=True)
     return Response(serializer.data)
+
+@api_view(['PUT'])
+def updateBook(request, EditId):
+    try:
+        book = Book.objects.get(id=EditId)
+    except Book.DoesNotExist:
+        return Response({
+            'message': 'Book not found'
+        }, status=404)
+
+    serializer = BookSerializer(
+        book,
+        data=request.data
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+
+        return Response({
+            'message': 'Book updated successfully',
+            'data': serializer.data
+        }, status=200)
+
+    return Response({
+        'message': serializer.errors
+    }, status=400)
+
+
+
+@api_view(['DELETE'])
+def deleteBook(request, id):
+    try:
+        book = Book.objects.get(id=id)
+        book.delete()
+        return Response({
+            'message': 'Book deleted successfully'
+        }, status=status.HTTP_200_OK)
+    except Book.DoesNotExist:
+        return Response({'error': 'book not found'}, status=status.HTTP_404_NOT_FOUND)
+
+from django.contrib.auth.models import User
+@api_view(['PUT'])
+def changePassword(request):
+    username=request.data.get('username')
+    currentPassword=request.data.get('currentPassword')
+    newPassword=request.data.get('newPassword')
+
+    print(username,currentPassword,newPassword)
+
+    user=authenticate(request, username=username, password=currentPassword)
+    if user:
+        user.set_password(newPassword)
+        user.save()
+
+        return Response({
+            'message':'Password changed sucessfully'
+        },status=200)
+
+    return Response({
+                'message':'User not found'
+            },status=400)
+
+from django.contrib.auth.hashers import make_password,check_password
+@api_view(['POST'])
+def userSignup(request):
+    username=request.data.get('username')
+    mobile=request.data.get('mobile')
+    email=request.data.get('email')
+    password=request.data.get('password')
+    new_id=""
+    last_student=Student.objects.all().order_by('-id').first()
+    if last_student:
+        if Student.objects.filter(email=email).exists():
+                return Response({
+                    'message':'Email is already present try with another'
+                },status=400) 
+        
+        st_id = int(last_student.id)
+        new_id = str(st_id + 1).zfill(4)
+    else:
+        new_id="0001"
+
+    
+    hashed_password=make_password(password)
+
+    student=Student.objects.create(
+        student_id=new_id,
+        full_name=username,
+        email=email,
+        mobile=mobile,
+        password=hashed_password,
+        is_active=True
+    )
+    
+    return Response({
+        'message':'User registered successfully',
+        'student_id':student.student_id,
+        'mobile':student.mobile,
+        'email':student.email
+    },status=201) 
