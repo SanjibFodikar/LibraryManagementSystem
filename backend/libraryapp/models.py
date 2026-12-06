@@ -31,7 +31,7 @@ class Student(TimeStampedModel):
     is_active=models.BooleanField(default=True)
 
     def __str__(self):
-        return self.name
+        return self.full_name
 
 class Book(TimeStampedModel):
     title=models.CharField(max_length=200)
@@ -47,7 +47,7 @@ class Book(TimeStampedModel):
         return self.title
 
 class IssuedBook(TimeStampedModel):
-    book=models.ForeignKey(Book, on_delete=models.CASCADE)
+    book=models.ForeignKey(Book, on_delete=models.CASCADE,related_name="issued_records")
     student=models.ForeignKey(Student, on_delete=models.CASCADE)
     issued_at=models.DateTimeField(auto_now_add=True)
     return_date=models.DateTimeField(blank=True, null=True)

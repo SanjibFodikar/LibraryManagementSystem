@@ -237,7 +237,7 @@ def userSignup(request):
     if last_student:
         if Student.objects.filter(email=email).exists():
                 return Response({
-                    'message':'Email is already present try with another'
+                    'message':'Email is already present . Try with another'
                 },status=400) 
         
         st_id = int(last_student.id)
@@ -245,7 +245,6 @@ def userSignup(request):
     else:
         new_id="0001"
 
-    
     hashed_password=make_password(password)
 
     student=Student.objects.create(
@@ -263,3 +262,124 @@ def userSignup(request):
         'mobile':student.mobile,
         'email':student.email
     },status=201) 
+
+
+from django.db.models import Q
+@api_view(['POST'])
+def userLogin(request):
+    email_studentid = request.data.get('email_studentid')
+    password = request.data.get('password')
+    user = Student.objects.filter(Q(email=email_studentid) | Q(student_id=email_studentid)).first()
+    if user and check_password(password, user.password):
+        return Response({
+            'message': 'Login Successfully',
+            'student_id': user.student_id,
+            'name':user.full_name
+        }, status=200)
+    
+    return Response({
+        'message': 'Invalid Email/Student ID or Password'
+    }, status=401)
+
+@api_view(['GET'])
+def fetchStats(request):
+    student_id = request.query_params.get('student_id')
+    print(student_id)
+    try:
+       student=Student.objects.get(student_id=student_id)
+       print(student)
+    except Student.DoesNotExist:
+        return Response({
+           'message':'Student not found'
+        },status=400)
+
+    total_books=Book.objects.count()
+    total_issued=IssuedBook.objects.filter(student=student).count()
+    not_return=IssuedBook.objects.filter(student=student,is_returned=False).count()
+    stats={
+        'total_books':total_books,
+        'total_issued':total_issued,
+        'not_return':not_return
+    }
+
+    return Response({
+        'stats':stats
+    },status=200)
+
+@api_view(['GET'])
+def user_list_books(request):
+    books = Book.objects.select_related('author', 'category').prefetch_related('issued_records').all().order_by('title')
+    serializer = BookListSerializer(books, many=True)
+    return Response(serializer.data, status=200)
+
+@api_view(['GET'])
+def user_profile(request,studentId):
+    try:
+        student=Student.objects.get(student_id=studentId)
+        serializer=StudentSerializer(student)
+        return Response(serializer.data,status=200)
+    except Student.DoesNotExist:
+        return Response({
+            'message':'Student Is Not Found'
+        },status=400)
+
+@api_view(['PUT'])
+def user_profile_update(request):
+    student_id = request.data.get('studentId')
+
+    try:
+        student = Student.objects.get(student_id=student_id)
+
+        serializer = StudentSerializer(
+            student,
+            data=request.data,
+            partial=True
+        )
+
+        if serializer.is_valid():
+            serializer.save()
+
+            return Response({
+                'message': 'Profile Updated Successfully',
+                'data': serializer.data
+            }, status=200)
+
+
+        return Response({
+            'message': 'THIS MOBILE NUMBER IS ALREADY REGISTERED WITH ANOTHER ACCOUNT. PLEASE TRY WITH ANOTHER MOBILE NUMBER.'
+        }, status=400)
+
+    except Student.DoesNotExist:
+        return Response({
+            'message': 'Student Not Found'
+        }, status=404)
+
+@api_view(['PUT'])
+def user_change_password(request, studentId):
+    try:
+        student = Student.objects.get(student_id=studentId)
+
+    except Student.DoesNotExist:
+        return Response({
+            'message': 'Student not found'
+        }, status=404)
+
+    current_password = request.data.get('current_password')
+    new_password = request.data.get('new_password')
+
+    if not current_password or not new_password:
+        return Response({
+            'message': 'All fields are required'
+        }, status=400)
+
+    if not check_password(current_password, student.password):
+        return Response({
+            'message': 'Current password is incorrect'
+        }, status=400)
+
+    student.password = make_password(new_password)
+    student.save()
+
+    return Response({
+        'message': 'Password changed successfully'
+    }, status=200)

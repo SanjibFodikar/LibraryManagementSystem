@@ -16,5 +16,11 @@ urlpatterns = [
     path('updateBook/<int:EditId>/',views.updateBook),
     path('deleteBook/<int:id>/',views.deleteBook),
     path('changePassword/',views.changePassword),
-    path('userSignup/',views.userSignup)
+    path('userSignup/',views.userSignup),
+    path('userLogin/',views.userLogin),
+    path('fetchStats/',views.fetchStats),
+    path('user_list_books/',views.user_list_books),
+    path('user_profile/update/',views.user_profile_update),
+    path('user_profile/<str:studentId>/',views.user_profile),
+    path('user_change_password/<str:studentId>/',views.user_change_password),
 ]

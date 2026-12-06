@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 
 function Header() {
     const userName = localStorage.getItem('adminUser')
+    const studentId=localStorage.getItem('studentId')
     const location = useLocation();
     const navigate = useNavigate();
     const isActive = (path) => {
@@ -34,7 +35,7 @@ function Header() {
                 <div className="collapse navbar-collapse" id="navbarMenu">
 
                     <ul className="navbar-nav ms-auto">
-                        {!userName && (
+                        {!userName && !studentId && (
                             <>
                                 <li className="nav-item">
                                     <Link className={`nav-link ${isActive('/')}`} to="/"><i className='fa-solid fa-home me-1'></i>Home</Link>
@@ -121,6 +122,43 @@ function Header() {
                                     <button className={`btn btn-outline-danger`} onClick={() => {
                                         localStorage.removeItem('adminUser')
                                         navigate('/admin-login')
+                                    }}>
+                                        <i className='fa-solid fa-sign-out-alt me-1'></i>Logout
+                                    </button>
+                                </li>
+                            </>
+                        )}
+
+                        {studentId && (
+                            <>
+                                <li className="nav-item ms-1">
+                                    <Link className={`nav-link ${isActive('/user/dashboard')}`} to="/user/dashboard"><i className='fa-solid fa-gear me-1'></i>Dashboard</Link>
+                                </li>
+
+                                <li className="nav-item ms-1">
+                                    <Link className={`nav-link ${isActive('/user/books')}`} to="/user/books"><i className='fa-solid fa-book-open me-1'></i>My Library</Link>
+                                </li>
+
+                                <li className="nav-item ms-1">
+                                    <Link className={`nav-link ${isActive('/user/issuedBook')}`} to="/user/issuedBook"><i className='fa-solid fa-receipt me-1'></i>Issued Book</Link>
+                                </li>
+
+                                <li className="nav-item ms-1">
+                                    <Link className={`nav-link ${isActive('/user/issuedBook')}`} to="/user/issuedBook"><i className='fa-solid fa-circle-user me-1'></i>My Account</Link>
+                                </li>
+
+                                <li className="nav-item ms-1">
+                                    <Link className={`nav-link ${isActive('/user/profile')}`} to="/user/profile"><i className='fa-solid fa-plus me-1'></i>Profile</Link>
+                                </li>
+
+                                <li className="nav-item ms-1">
+                                    <Link className={`nav-link ${isActive('/user/change-password')}`} to="/user/change-password"><i className='fa-solid fa-key me-1'></i>Change Password</Link>
+                                </li>
+
+                                <li className="nav-item">
+                                    <button className={`btn btn-outline-danger`} onClick={() => {
+                                        localStorage.removeItem('studentId')
+                                        navigate('/user-login')
                                     }}>
                                         <i className='fa-solid fa-sign-out-alt me-1'></i>Logout
                                     </button>

@@ -44,11 +44,9 @@ const UserSignup = () => {
             if (response.status === 201) {
                 toast.success(response.data.message);
 
-                localStorage.setItem('userId', response.data.student_id);
-
-                // setTimeout(() => {
-                //     navigate('/user-login');
-                // }, 2000);
+                setTimeout(() => {
+                    navigate('/user-login');
+                }, 2000);
             }
 
         } catch (error) {
@@ -66,7 +64,7 @@ const UserSignup = () => {
     return (
 
         <div className="container-fluid py-5 mt-5 bg-light min-vh-100">
-
+             <ToastContainer />
             <div className="container">
 
                 <div className="row justify-content-center">
