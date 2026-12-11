@@ -383,3 +383,114 @@ def user_change_password(request, studentId):
     return Response({
         'message': 'Password changed successfully'
     }, status=200)
+
+@api_view(['GET'])
+def list_registered_students(request):
+    students = Student.objects.all().order_by('-id')
+    serializer = StudentSerializer(students, many=True)
+    return Response(serializer.data,status=200)
+
+@api_view(['PUT'])
+def block_student(request,student_id):
+    try:
+        student=Student.objects.get(student_id=student_id)
+        student.is_active=False
+        student.save()
+        return Response({
+            'message':f'Student {student.full_name} Is Blocked Successfully'
+        },status=200)    
+    except Student.DoesNotExist:
+        return Response({
+           'message':'Student Not Found'
+        },status=400)
+
+@api_view(['PUT'])
+def active_student(request,student_id):
+    try:
+        student=Student.objects.get(student_id=student_id)
+        student.is_active=True
+        student.save()
+        return Response({
+            'message':f'Student {student.full_name} Is Activated Successfully'
+        },status=200)    
+    except Student.DoesNotExist:
+        return Response({
+           'message':'Student Not Found'
+        },status=400)
+
+@api_view(['GET'])
+def get_student_by_student_id(request):
+    try:
+        student_id=request.query_params.get('student_id')
+        student=Student.objects.get(student_id=student_id)
+        serializer=StudentSerializer(student)
+        return Response(serializer.data,status=200)
+    except Student.DoesNotExist:
+        return Response({
+            'message':'Student Not Found'
+        },status=400)
+
+@api_view(['GET'])
+def book_lookup(request):
+    query=request.query_params.get('q')
+    try:
+        book=Book.objects.get(isbn__iexact=query)
+    except Student.DoesNotExist:
+        book=Book.objects.filter(title__icontains=query).first()
+        if not book:
+            return Response({
+                'message':'Book is not found'
+            },status=400)
+    serializer=BookSerializer(book)
+    return Response(serializer.data,status=200)
+
+@api_view(['POST'])
+def issue_book(request):
+    student_id=request.data.get('student_id')
+    book_id=request.data.get('book_id')
+    remark=request.data.get('remark')
+    try:
+        student=Student.objects.get(student_id=student_id)
+    except Student.DoesNotExist:
+        return Response({
+            'message':'Student Not Found'
+        },status=400)
+
+    try:
+        book=Book.objects.get(id=book_id)
+    except Book.DoesNotExist:
+        return Response({
+            'message':'Book Not Found'
+        },status=400)
+
+    try:
+        existing_issue=IssuedBook.objects.filter(student=student,book=book,is_returned=False).exists()
+        if existing_issue:
+          return Response({
+            'message':'This Book is already issued to this student'
+          },status=400)   
+    except IssuedBook.DoesNotExist:
+        pass
+
+    # check book is available or not
+    total_issued=IssuedBook.objects.filter(book=book,is_returned=False).count()
+    if total_issued>=book.quantity:
+        return Response({
+            'message':'Book is not available for issue'
+        },status=400)
+
+    issued_book=IssuedBook.objects.create(
+        book=book,
+        student=student,
+        remark=remark if remark else "",
+        fine=0,
+        is_returned=False
+    )
+    book.quantity -= 1
+    book.is_issued=True
+
+    book.save()
+
+    return Response({
+        'message':'Book Issued Successfully',
+    },status=201)

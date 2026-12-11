@@ -23,4 +23,10 @@ urlpatterns = [
     path('user_profile/update/',views.user_profile_update),
     path('user_profile/<str:studentId>/',views.user_profile),
     path('user_change_password/<str:studentId>/',views.user_change_password),
+    path('list_registered_students/',views.list_registered_students),
+    path('block_student/<str:student_id>/',views.block_student),
+    path('active_student/<str:student_id>/',views.active_student),
+    path('student/by_id/',views.get_student_by_student_id),
+    path('book_lookup/',views.book_lookup),
+    path('issue_book/',views.issue_book),
 ]

@@ -104,14 +104,14 @@ function Header() {
                                     <ul className="dropdown-menu dropdown-menu-end">
                                         <li><Link className="dropdown-item" to="/addbook"><i className='fa-solid fa-plus me-1'></i>Add Book</Link></li>
                                         <li><Link className="dropdown-item" to="/manage-book"><i className='fa-solid fa-edit me-1'></i>Manage Book</Link></li>
-                                        <li><Link className="dropdown-item" to="/books/issued"><i className='fa-solid fa-arrow-right-arrow-left me-1'></i>Issued Book</Link></li>
+                                        <li><Link className="dropdown-item" to="/admin/issued-books"><i className='fa-solid fa-arrow-right-arrow-left me-1'></i>Issued Books</Link></li>
                                     </ul>
                                 </li>
 
 
 
                                 <li className="nav-item ms-1">
-                                    <Link className={`nav-link ${isActive('/admin-profile')}`} to="/admin-profile"><i className='fa-solid fa-users me-1'></i>Students</Link>
+                                    <Link className={`nav-link ${isActive('/admin/manage-students')}`} to="/admin/manage-students"><i className='fa-solid fa-users me-1'></i>Students</Link>
                                 </li>
 
                                 <li className="nav-item ms-1">

@@ -18,7 +18,8 @@ import StudentDashboard from './pages/StudentDashboard'
 import StudentBooks from './pages/StudentBooks'
 import StudentProfile from './pages/StudentProfile' 
 import StudentChangePassword from './pages/StudentChangePassword' 
-
+import ManageStudents from './pages/ManageStudents' 
+import IssuedBook from './pages/IssuedBook'
 
 function App() {
 
@@ -44,6 +45,8 @@ function App() {
           <Route path="/user/books" element={<StudentBooks/>} />
           <Route path="/user/profile" element={<StudentProfile/>} />
           <Route path="/user/change-password" element={<StudentChangePassword/>} />
+          <Route path="/admin/manage-students" element={<ManageStudents/>} />
+          <Route path="/admin/issued-books" element={<IssuedBook/>} />
         </Routes>
       </BrowserRouter>
     </>
